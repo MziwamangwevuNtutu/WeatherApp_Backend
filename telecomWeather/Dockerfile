@@ -40,4 +40,5 @@ COPY --from=build /app/target/*.jar app.jar
 EXPOSE 8080
 
 # The command that runs when the container starts
-ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+#ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=60", "-XX:+UseSerialGC", "-jar", "/app/app.jar"]
